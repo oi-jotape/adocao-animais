@@ -4,12 +4,10 @@ Plataforma web e API REST para divulgação de animais de um abrigo, gestão de 
 
 ## Endereços publicados
 
-> Preencha após o deploy na VM Azure e na Vercel:
-
-- **API (serviço):** `https://<seu-dominio>/api/`
-- **Documentação Swagger:** `https://<seu-dominio>/api/docs/`
-- **Admin Django:** `https://<seu-dominio>/admin/`
-- **Aplicação Web (cliente):** `https://<seu-frontend>.vercel.app`
+- **API (serviço):** https://adocao.duckdns.org/api/
+- **Documentação Swagger:** https://adocao.duckdns.org/api/docs/
+- **Admin Django:** https://adocao.duckdns.org/admin/
+- **Aplicação Web (cliente):** https://adocao-animais-rho.vercel.app
 
 ## Credenciais de teste (geradas por `popular_dados`)
 
@@ -25,7 +23,7 @@ Plataforma web e API REST para divulgação de animais de um abrigo, gestão de 
 
 ```
 backend/     # API Django REST Framework + Docker/Nginx/Certbot para produção
-frontend/    # App React (Vite) — próxima etapa
+frontend/    # App React (Vite + React Router + Material UI)
 README.md
 ```
 
@@ -42,6 +40,25 @@ python manage.py runserver
 ```
 
 Acesse `http://127.0.0.1:8000/api/docs/` para explorar a API pelo Swagger.
+
+## Como rodar o frontend localmente
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Por padrão o cliente aponta para `http://127.0.0.1:8000/api`. Para apontar para outra URL, crie um arquivo `frontend/.env` baseado em `frontend/.env.example` definindo `VITE_API_URL`.
+
+Acesse `http://127.0.0.1:5173/`.
+
+## Como publicar o frontend na Vercel
+
+1. Importe este repositório na Vercel e configure **Root Directory** como `frontend`.
+2. Em **Environment Variables**, defina `VITE_API_URL` com o endereço HTTPS da API (ex.: `https://seu-dominio/api`).
+3. O arquivo `frontend/vercel.json` já redireciona todas as rotas do React Router para `/index.html`, garantindo recarregamento sem erro 404.
+4. No servidor do backend, inclua o domínio publicado da Vercel em `CORS_ALLOWED_ORIGINS` no `.env`.
 
 ## Como publicar o backend em produção (VM Linux / Azure)
 
