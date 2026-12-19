@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+db.sqlite3
+media/
+staticfiles/
+testar_api.py
+configurar_https.sh
+docker-compose.yml
+nginx/
+README.md
